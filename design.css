@@ -248,9 +248,9 @@ a.amb:focus-visible{outline-color:var(--ink);outline-offset:-5px}
 
 /* ---------- Listas de situaciones ---------- */
 .situations{border-top:1px solid var(--ink)}
-.situations li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 40px;padding-block:28px;border-bottom:1px solid var(--line)}
+.situations>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 40px;padding-block:28px;border-bottom:1px solid var(--line)}
 .situations p{color:var(--muted);max-width:38em}
-@media (max-width:700px){.situations li{grid-template-columns:1fr}}
+@media (max-width:700px){.situations>li{grid-template-columns:1fr}}
 .source-list{border-top:1px solid var(--ink);margin-top:20px}
 .source-list div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 28px;padding-block:16px;border-bottom:1px solid var(--line);font-size:15px}
 .source-list dd{color:var(--muted)}
@@ -450,7 +450,7 @@ a.amb:focus-visible{outline-color:var(--ink);outline-offset:-5px}
 .doi-inline{border-top:1px solid var(--line);padding-top:24px}
 .doi-inline p{font-size:15px;color:var(--muted);margin:12px 0 16px}
 .situation-number{font-size:14px;color:var(--muted);margin-bottom:12px}
-.situations li{border-top:4px solid var(--pink);padding-block:28px}
+.situations>li{border-top:4px solid var(--pink);padding-block:28px}
 .footer-links{flex-wrap:wrap}
 .site-footer .wrap.footer-contact{display:block;padding-top:0;font-size:12px}
 .footer-contact details{max-width:540px}
@@ -491,3 +491,35 @@ a.amb:focus-visible{outline-color:var(--ink);outline-offset:-5px}
 @media(max-width:600px){.institutional-masthead .wrap{padding-block:20px;gap:28px}.institutional-masthead .university-logo{width:134px}.institutional-masthead .school-name{font-size:29px}.choice-advance{column-gap:12px}}
 @media(max-width:380px){.institutional-masthead .wrap{gap:20px}.institutional-masthead .university-logo{width:120px}.institutional-masthead .school-name{font-size:25px}}
 @media(max-width:860px){.steps li{padding:12px 8px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.steps li::before{position:static;display:block;margin-bottom:5px;padding:0}.steps small{font-size:11px;margin-top:4px}}
+
+/* ---------- Diciembre 2026: feedback de la Bego ---------- */
+/* Volver: arriba, visible y con forma de botón */
+.return-bar{padding-top:28px}
+.back-link{gap:10px;padding:12px 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;box-shadow:none}
+.back-link:hover{background:#000;border-color:transparent}
+.back-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.return-home{font-size:14px}
+/* Palabras clave al inicio de propiedad intelectual */
+.keywords{max-width:46em}
+.keywords .defs{margin-top:10px;font-size:15px}
+/* Respuesta de propiedad intelectual */
+.pi-answer h1{max-width:18em}
+.pi-answer .lead{margin-top:22px;max-width:34em}
+.consider{max-width:44em;padding:20px 24px;border-left:4px solid var(--blue);background:#eef1ff}
+.consider-label{font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:6px}
+.consider p:last-child{font-size:16px;line-height:1.55}
+/* Colaboración: lista de acciones */
+.checklist{display:grid;gap:12px;max-width:38em}
+.checklist li{position:relative;padding-left:22px;color:var(--ink);font-size:16px;line-height:1.5}
+.checklist li::before{content:'';position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--c,var(--ink))}
+.checklist strong{font-weight:600}
+/* Fondos: tarjeta simple sin fechas */
+.opp.opp-simple{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) 24px}
+.opp-audience{font-size:15px;color:var(--muted)}
+.opp-audience .lbl{display:block;font-size:12.5px;margin-bottom:2px}
+@media (max-width:860px){.opp.opp-simple{grid-template-columns:minmax(0,1fr)}.opp.opp-simple .opp-main{grid-column:auto}}
+/* Convocatorias abiertas: páginas oficiales */
+.open-calls{max-width:46em;padding:28px 30px;background:#f1f6dc;border-left:5px solid var(--lime)}
+.open-calls h2{font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.03em}
+.open-calls .body{margin-top:8px;color:var(--muted)}
+.open-calls-list{display:grid;gap:10px;margin-top:18px;font-size:16px}

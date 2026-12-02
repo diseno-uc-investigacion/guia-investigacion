@@ -5,6 +5,7 @@ const BRUJULA_SOURCES = {
   faq: 'https://transferenciaydesarrollo.uc.cl/transferencia/preguntas-frecuentes/',
   regulation: 'https://transferenciaydesarrollo.uc.cl/wp-content/uploads/2020/10/NuevoReglamentoPI.pdf',
   dtd: 'https://transferenciaydesarrollo.uc.cl/servicios/proteccion-intelectual/',
+  dtdFunding: 'https://transferenciaydesarrollo.uc.cl/financiamiento/',
   school: 'https://diseno.uc.cl/idt/sobre-la-subdireccion-de-idt/',
   doi: 'https://investigacionypostgrado.fadeu.uc.cl/formulario-doi/',
   dirip: 'https://investigacionypostgrado.fadeu.uc.cl/fondos-concursables-de-investigacion/',
@@ -48,26 +49,7 @@ const QUESTIONS = [
 
 // These rules establish contextual fit, not eligibility. Critical requirements stay visible.
 const OPPORTUNITY_RULES = {
-  "OPP-002": {
-    "roles": [
-      "academic"
-    ],
-    "stages": [
-      "idea",
-      "research"
-    ],
-    "areas": [
-      "teaching"
-    ],
-    "goals": [
-      "develop"
-    ],
-    "conditional": true,
-    "title": "Fondo Semilla JAYMA",
-    "kind": "Innovación docente",
-    "reason": "Apoyo a proyectos de innovación docente.",
-    "critical": "Confirma en la fuente oficial la convocatoria, sus bases y quién puede participar."
-  },
+  "OPP-030": {"roles":["academic","postgrad"],"goals":["mobility"],"title":"DIRIP · Congresos internacionales","kind":"Apoyo FADEU","reason":"Apoyo para presentar en congresos internacionales.","critical":"Confirma en la fuente oficial la convocatoria, sus bases y quién puede participar."},
   "OPP-003": {
     "roles": [
       "undergrad",
@@ -599,10 +581,10 @@ function opportunityState(o){
 }
 
 const PI_CONTEXTS=[
-  ['course','En un curso, taller, tesis o proyecto de título','Como estudiante, dentro de mi proceso formativo.','Trabajo formativo'],
-  ['investigation','En un proyecto de investigación o con un fondo','Con un equipo académico o financiamiento específico.','Investigación o fondo'],
-  ['work','Como parte de mis funciones laborales UC','Como académico/a o funcionario/a contratado/a.','Funciones laborales'],
-  ['independent','De manera independiente','Fuera de cursos y de mis funciones laborales.','Creación independiente']
+  ['course','En un curso, taller, tesis o proyecto de título','Dentro de tu formación en la UC.','Curso, taller o tesis'],
+  ['investigation','En un proyecto de investigación o con un fondo','Con académicos o con un fondo específico.','Investigación o fondo'],
+  ['independent','Fuera de cursos y sin uso de recursos UC','Por tu cuenta, fuera del marco de la universidad.','Fuera del marco UC'],
+  ['work','Como parte de mis funciones laborales UC','Para profesores, investigadores y funcionarios.','Funciones laborales']
 ];
 const PI_EXCEPTIONS=[
   {key:'agreement',title:'¿Hay un acuerdo o convenio relacionado con el trabajo?',help:'Puede ser un acuerdo con una empresa, una licencia o un compromiso de confidencialidad.',unknown:'Solicita una copia a quien coordinó el proyecto. No necesitas interpretar sus cláusulas ahora.'},
