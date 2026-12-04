@@ -23,7 +23,7 @@ function go(route,{replace=false}={}){
 const external=(url,text,className='inline-link')=>`<a class="${className}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${text}${className.includes('button')?'':' ↗'}<span class="sr-only"> (abre en otra pestaña)</span></a>`;
 const btn=(text,action,secondary=false,attributes='')=>`<button class="${secondary?'text-button':'button'}" data-action="${action}" ${attributes}>${text}${secondary?'':' <span class="arr" aria-hidden="true">→</span>'}</button>`;
 const arrowLink=(href,text)=>`<a class="button" href="${href}">${text} <span class="arr" aria-hidden="true">→</span></a>`;
-const crumb=(...items)=>`<nav class="crumbs" aria-label="Ruta"><a href="#home">Inicio</a>${items.map(i=>Array.isArray(i)?`<span aria-hidden="true">/</span><a href="#${i[1]}">${i[0]}</a>`:`<span aria-hidden="true">/</span><span>${i}</span>`).join('')}</nav>`;
+const crumb=(...items)=>`<nav class="crumbs" aria-label="Ruta"><a href="#orientacion">Orientación</a>${items.map(i=>Array.isArray(i)?`<span aria-hidden="true">/</span><a href="#${i[1]}">${i[0]}</a>`:`<span aria-hidden="true">/</span><span>${i}</span>`).join('')}</nav>`;
 const W=html=>`<div class="wrap">${html}</div>`;
 const pageHead=(meta,title,lead='')=>`<section class="page-head"><p class="meta">${meta}</p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}</section>`;
 const DOMAINS={pi:['d-pi','Propiedad intelectual'],etica:['d-etica','Ética en investigación'],vinc:['d-vinc','Colaboración con organizaciones'],opor:['d-opor','Financiamiento y concursos']};
@@ -31,11 +31,12 @@ const tag=d=>`<span class="${DOMAINS[d][0]}"><span class="sq" aria-hidden="true"
 function stepList(names,index,answers=[]){return `<ol class="steps" aria-label="Pasos">${names.map((name,i)=>`<li class="${i===index?'current':i<index?'complete':''}" ${i===index?'aria-current="step"':''}>${name}${answers[i]?`<small>${escapeHTML(answers[i])}</small>`:''}</li>`).join('')}</ol>`;}
 function flowAside(domain,title,description,names,index,answers=[]){return `<aside class="flow-aside"><p class="meta">${tag(domain)}</p><p class="aside-title">${title}</p>${stepList(names,index,answers)}<p class="meta">${description}</p></aside>`;}
 function routeChoices(options,selected,action,key){return options.map(o=>`<button type="button" class="choice choice-advance${selected===o[0]?' is-selected':''}" data-action="${action}" data-key="${key}" data-value="${o[0]}"><span class="radio" aria-hidden="true"></span><span class="choice-title">${o[1]}${selected===o[0]?'<span class="sr-only"> (respuesta actual)</span>':''}</span>${o[2]?`<span class="choice-desc">${o[2]}</span>`:''}<span class="choice-next" aria-hidden="true">→</span></button>`).join('');}
+function startCta(){return state.identity?`<a class="button" href="#orientacion">Continuar <span class="arr" aria-hidden="true">→</span></a>`:`<a class="button" href="#perfil">Comenzar <span class="arr" aria-hidden="true">→</span></a>`;}
 function welcome(){
   const topic=(d,desc)=>`<li class="welcome-topic ${DOMAINS[d][0]}"><h3>${DOMAINS[d][1]}</h3><p>${desc}</p></li>`;
-  return W(`<section class="home-head welcome-head"><p class="meta">Subdirección de Investigación y Transferencia · Escuela de Diseño UC</p><h1 class="display">Un punto de partida para investigar, crear y transferir.</h1><p class="lead gap-s">Una guía de orientación inicial para estudiantes, egresados y profesores que tienen un proyecto, una idea o una duda: ayuda a entender la situación y a saber cómo seguir.</p><div class="actions gap-s"><a class="button" href="#perfil">Comenzar <span class="arr" aria-hidden="true">→</span></a></div></section>
+  return W(`<section class="home-head welcome-head"><p class="meta">Subdirección de Investigación y Transferencia · Escuela de Diseño UC</p><h1 class="display">Un punto de partida para investigar, crear y transferir.</h1><p class="lead gap-s">Una guía de orientación inicial para estudiantes, egresados y profesores que tienen un proyecto, una idea o una duda: ayuda a entender la situación y a saber cómo seguir.</p><div class="actions gap-s">${startCta()}</div></section>
   <section class="gap-l" aria-labelledby="welcome-topics-title"><h2 id="welcome-topics-title" class="welcome-h2">Qué vas a encontrar</h2><ul class="welcome-topics gap-s">${topic('pi','A quién pertenece una creación, cómo compartir la autoría y qué revisar antes de publicarla o protegerla.')}${topic('vinc','Qué hacer para mostrar un proyecto a una empresa, continuarlo con ella o desarrollarlo con la UC.')}${topic('opor','Fondos internos UC, de la Facultad y concursos externos para desarrollar o mostrar un proyecto.')}</ul><p class="hint gap-s">¿Primera vez con estos temas? <a class="link" href="#conceptos">Revisa los conceptos básicos</a>: qué es la propiedad intelectual, el derecho de autor o una patente.</p></section>
-  <section class="grid gap-l welcome-how"><div><h2 class="welcome-h2">Cómo funciona</h2></div><div class="content"><ol class="next-steps"><li><strong>Indica tu vínculo con la UC</strong><p>Estudiante, egresado/a o profesor/a. Así se muestra lo que aplica a tu caso.</p></li><li><strong>Elige la situación</strong><p>Por ejemplo, saber a quién pertenece un proyecto o buscar financiamiento.</p></li><li><strong>Sal con un próximo paso</strong><p>Qué revisar, qué preparar y, si lo necesitas, a quién consultar.</p></li></ol><p class="hint gap-s">No necesitas iniciar sesión. Es una orientación inicial: no reemplaza la revisión de un caso por la unidad responsable.</p><div class="actions gap-s"><a class="button" href="#perfil">Comenzar <span class="arr" aria-hidden="true">→</span></a>${btn('Explorar sin elegir un perfil','skip-audience',true)}</div></div></section>`);
+  <section class="grid gap-l welcome-how"><div><h2 class="welcome-h2">Cómo funciona</h2></div><div class="content"><ol class="next-steps"><li><strong>Indica tu vínculo con la UC</strong><p>Estudiante, egresado/a o profesor/a. Así se muestra lo que aplica a tu caso.</p></li><li><strong>Elige la situación</strong><p>Por ejemplo, saber a quién pertenece un proyecto o buscar financiamiento.</p></li><li><strong>Sal con un próximo paso</strong><p>Qué revisar, qué preparar y, si lo necesitas, a quién consultar.</p></li></ol><p class="hint gap-s">No necesitas iniciar sesión. Es una orientación inicial: no reemplaza la revisión de un caso por la unidad responsable.</p><div class="actions gap-s">${startCta()}${state.identity?'':btn('Explorar sin elegir un perfil','skip-audience',true)}</div></div></section>`);
 }
 function chooseAudience(){
   const options=AUDIENCES.map(a=>[a.id,a.label,a.description]);
@@ -49,7 +50,7 @@ function chooseAudience(){
   </aside><div class="content">
     <div class="options audience-options" role="group" aria-labelledby="audience-title">${routeChoices(options,pendingIdentity,'audience','identity')}</div>
     ${state.identity?'<p class="hint gap-s">Si eliges un perfil distinto, comenzarás un nuevo recorrido.</p>':''}
-    <div class="actions gap-s">${state.identity?`<a class="link" href="#${audienceReturn}">Volver sin cambiar</a>`:'<a class="link" href="#bienvenida">← Qué es esta guía</a>'}${btn('Explorar sin seleccionar un perfil','skip-audience',true)}</div>
+    <div class="actions gap-s">${state.identity?`<a class="link" href="#${audienceReturn}">Volver sin cambiar</a>`:'<a class="link" href="#home">← Volver al inicio</a>'}${btn('Explorar sin seleccionar un perfil','skip-audience',true)}</div>
   </div></section>`);
 }
 function setAudience(id){
@@ -59,7 +60,7 @@ function setAudience(id){
     state.catalog={query:'',scope:'all',audience:'mine'};
   }
   pendingIdentity=id==='visitor'?null:id;
-  save();go('home');
+  save();go('orientacion');
 }
 function intellectualProperty(){
   return W(crumb('Propiedad intelectual')+pageHead(tag('pi'),'¿A quién pertenece una creación y qué se puede hacer con ella?',`La ${term('propiedad-intelectual','propiedad intelectual')} son los derechos sobre lo que se crea. Incluye el ${term('derecho-autor','derecho de autor')}, que protege obras, y la ${term('propiedad-industrial','propiedad industrial')}, que protege invenciones, diseños de productos y marcas.`)+`<p class="keywords-inline gap-s"><span class="meta">Palabras clave</span> ${term('autoria','Autoría')} ${term('titularidad','Titularidad')} ${term('uso-significativo','Uso significativo de medios UC')} ${term('dtd','DTD')} <a class="link" href="#conceptos">Ver todos los conceptos</a></p><div class="gap-m">${situationList(SITUATIONS.filter(s=>s[3]==='pi'))}</div>`);
@@ -69,7 +70,7 @@ function doiNotice(){return state.identity==='academic'?`<a class="doi-notice" h
 
 function home(){
  const audience=audienceFor(state.identity);
- return W(`<section class="home-head"><p class="meta">Guía para la investigación · Diseño UC</p><h1 class="display">${audience?.lead||'Orientación para proyectos de investigación y creación.'}</h1></section>
+ return W(`<section class="home-head"><p class="meta">Orientación</p><h1 class="display">${audience?.lead||'Orientación para proyectos de investigación y creación.'}</h1></section>
  <section class="gap-m" aria-labelledby="sit-title"><div class="section-intro"><h2 id="sit-title">¿Qué necesitas resolver?</h2><p class="meta">Elige la situación más cercana a tu caso.</p></div>${situationList(situationsFor(state.identity))}</section>
  <aside class="concepts-callout gap-l"><p><strong>¿Primera vez con estos temas?</strong> Revisa qué significan propiedad intelectual, derecho de autor, patente y otros términos de la guía. También puedes tocar cualquier término subrayado para ver su definición.</p><a class="button" href="#conceptos">Ver conceptos básicos <span class="arr" aria-hidden="true">→</span></a></aside>`);
 }
@@ -164,11 +165,12 @@ function company(){
 function doi(){return W(crumb(['Orientación','dudas'],'DOI y patrocinio')+pageHead('Para profesores e investigadores','¿La convocatoria te pide una DOI?','DOI significa Declaración Obligatoria Interna. Se utiliza en solicitudes de patrocinio o firma institucional, cuando la convocatoria la exige.')+`<div class="grid gap-m"><aside><p class="meta">${tag('opor')}<br>Canal de FADEU</p></aside><section class="content">${numberedSteps([['Revisa la convocatoria','Identifica si solicita DOI, qué formato corresponde y qué antecedentes pide.'],['Prepara el formato correspondiente','Descárgalo desde la ficha oficial del concurso. Los formatos pueden variar según la convocatoria y tu participación.'],['Tramita la solicitud en FADEU','Usa el formulario de DOI y otros documentos de patrocinio de la Dirección de Investigación y Postgrado.']])}<div class="actions gap-s">${external(BRUJULA_SOURCES.doi,'Tramitar DOI en FADEU','button')}${external(BRUJULA_SOURCES.internal,'Buscar el formato de mi convocatoria')}</div><p class="footnote gap-s">El canal oficial de FADEU informa los antecedentes y firmas que debes presentar. La guía no recibe ni aprueba solicitudes.</p></section></div>`);}
 function feedback(){return W(crumb('Comentarios')+pageHead('Ayúdanos a mejorar la guía','¿Qué información te hizo falta?','Puedes proponer una pregunta, sugerir una mejora o avisar si un enlace necesita revisión.')+`<div class="grid gap-m"><aside><p class="meta">Antes de escribir</p><p class="body gap-s">Tal vez encuentres tu ruta en alguno de estos temas.</p><div class="feedback-routes">${TOPICS.map(([href,label])=>`<a class="link" href="#${href}">${label} →</a>`).join('')}</div></aside><section class="content"><form id="feedback-form"><label for="feedback-kind">Quiero compartir</label><select id="feedback-kind" required><option value="">Selecciona una opción</option><option>Una pregunta que falta</option><option>Una sugerencia</option><option>Un enlace o información por revisar</option></select><label for="feedback-message">Tu comentario</label><textarea id="feedback-message" rows="5" minlength="10" maxlength="1500" required placeholder="Cuéntanos qué buscabas o qué mejorarías."></textarea><p class="hint">Comparte tu comentario sin incluir información confidencial de tu proyecto.</p><div class="actions gap-s"><button class="button" type="submit">Preparar comentario <span aria-hidden="true">↗</span></button></div><p class="hint gap-s">Se abrirá un borrador en tu aplicación de correo para que puedas revisarlo y enviarlo. Esta versión no envía formularios directamente.</p><p id="feedback-status" role="status" class="hint gap-s"></p></form></section></div>`);}
 function sources(){return W(crumb('Fuentes y alcance')+pageHead('Sobre la guía','Orientación y fuentes oficiales.','Un punto de partida para identificar qué revisar y dónde continuar.')+`<div class="grid gap-m"><aside><p class="meta">Diseño UC<br>Diciembre de 2026</p></aside><section class="content prose"><h2>Propiedad intelectual y colaboración</h2><p>La orientación se apoya en los Lineamientos de Propiedad Intelectual de la Escuela de Diseño UC, aprobados en septiembre de 2026, el ${external(BRUJULA_SOURCES.regulation,'Reglamento de Propiedad Intelectual UC')} y los servicios de ${external(BRUJULA_SOURCES.dtd,'Transferencia y Desarrollo UC')}. La revisión de un caso corresponde a las unidades responsables.</p><h2>Financiamiento y concursos</h2><p>La guía reúne programas para explorar según tu proyecto. No muestra fechas ni montos: cada ficha lleva a la fuente oficial, donde se publican las bases de cada convocatoria.</p><p>${external(BRUJULA_SOURCES.dtdFunding,'Convocatorias y calendario · Transferencia y Desarrollo UC')}<br>${external(BRUJULA_SOURCES.internal,'Concursos de investigación · Vicerrectoría de Investigación UC')}<br>${external(BRUJULA_SOURCES.dirip,'Fondos DIRIP FADEU')}<br>${external(BRUJULA_SOURCES.arts,'Artes y Cultura UC')}</p><h2>DOI y patrocinio</h2><p>El ${external(BRUJULA_SOURCES.doi,'canal de solicitudes de FADEU')} informa cómo presentar DOI y documentos que requieren patrocinio o firma institucional.</p><h2>Tu recorrido</h2><p>Tu perfil se guarda solo en esta pestaña del navegador. Puedes cambiarlo o reiniciar el recorrido desde el pie de página. La selección de perfil no es un inicio de sesión.</p><p class="footnote">Revisión de contenidos y enlaces: 2 de diciembre de 2026.</p></section></div>`);}
-function notFound(){return W(pageHead('Guía para la investigación','Volvamos a encontrar una ruta.','Esta página no está disponible.')+`<div class="actions gap-s">${arrowLink('#home','Volver al inicio')}</div>`);}
+function notFound(){return W(pageHead('Guía para la investigación','Volvamos a encontrar una ruta.','Esta página no está disponible.')+`<div class="actions gap-s">${arrowLink('#orientacion','Ir a orientación')}</div>`);}
 
 function guardRoute(route){
-  if(['etica','dudas','partir'].includes(route))return 'home';
-  if(route==='home'&&!state.identity)return 'bienvenida';
+  if(['etica','dudas','partir'].includes(route))return 'orientacion';
+  if(route==='bienvenida')return 'home';
+  if(route==='orientacion'&&!state.identity)return 'perfil';
   if(['resultados','rol-postulacion'].includes(route))return 'oportunidades';
   if(route.startsWith('oportunidades/')&&!CATEGORIES.some(c=>'oportunidades/'+c.id===route))return 'oportunidades';
   if(['pi-revision','pi-resultado'].includes(route))route='pi-respuesta';
@@ -176,20 +178,21 @@ function guardRoute(route){
   return route;
 }
 function contextualReturn(route){
- if(['home','perfil','bienvenida'].includes(route))return '';
- let href='home',label='Volver al inicio';
+ if(['home','perfil'].includes(route))return '';
+ let href='orientacion',label='Volver a orientación';
+ if(['orientacion','conceptos','fuentes','comentarios'].includes(route)){href='home';label='Volver al inicio';}
  if(['pi','publicar','proteger','coautoria'].includes(route)){href='propiedad-intelectual';label='Volver a propiedad intelectual';}
  if(route==='pi-respuesta'){href='pi';label='Volver';}
  if(route.startsWith('oportunidades/')||route==='explorar'){href='oportunidades';label='Volver a financiamiento y concursos';}
  if(route.startsWith('oportunidad/')){href=state.origin&&state.origin!==route?state.origin:'explorar';label='Volver a la lista de fondos';}
  if(route==='doi'&&state.doiOrigin&&state.doiOrigin!=='doi'){href=state.doiOrigin;label='Volver';}
  if(route==='comentarios'&&state.feedbackOrigin&&state.feedbackOrigin!=='comentarios'){href=state.feedbackOrigin;label='Volver';}
- return W(`<div class="return-bar"><a class="back-link" href="#${href}"><span aria-hidden="true">←</span> ${label}</a>${href!=='home'?'<a class="return-home" href="#home">Inicio</a>':''}</div>`);
+ return W(`<div class="return-bar"><a class="back-link" href="#${href}"><span aria-hidden="true">←</span> ${label}</a>${href!=='orientacion'&&route!=='orientacion'?'<a class="return-home" href="#orientacion">Orientación</a>':''}</div>`);
 }
 function render({preserveFocus=false}={}){
   let route=currentRoute(),guarded=guardRoute(route);
   if(guarded!==route){history.replaceState(null,'','#'+guarded);route=guarded;}
-  const pages={home,bienvenida:welcome,perfil:chooseAudience,conceptos:concepts,'propiedad-intelectual':intellectualProperty,doi,comentarios:feedback,pi:piContext,'pi-respuesta':earlyResponse,publicar:publishing,proteger:protecting,coautoria:coauthorship,oportunidades:funding,explorar:catalog,empresa:company,fuentes:sources};
+  const pages={home:welcome,orientacion:home,perfil:chooseAudience,conceptos:concepts,'propiedad-intelectual':intellectualProperty,doi,comentarios:feedback,pi:piContext,'pi-respuesta':earlyResponse,publicar:publishing,proteger:protecting,coautoria:coauthorship,oportunidades:funding,explorar:catalog,empresa:company,fuentes:sources};
   const oldY=window.scrollY,active=document.activeElement?.dataset,focus=active?.action?{...active}:null;
   const html=route.startsWith('oportunidad/')?details(route.split('/')[1]):route.startsWith('oportunidades/')?category(route.split('/')[1]):(pages[route]||notFound)();
   const domain=['propiedad-intelectual','pi','pi-respuesta','publicar','proteger','coautoria'].includes(route)?'d-pi':route==='empresa'?'d-vinc':(route==='explorar'||route.startsWith('oportunida'))?'d-opor':'';
@@ -197,9 +200,9 @@ function render({preserveFocus=false}={}){
   $('#main').className='site-main '+domain+(route==='perfil'?' profile-screen':'');
   $('#main').innerHTML=`${rule?'<div class="domain-rule"></div>':''}<div class="view">${contextualReturn(route)}${html}</div>`;
   const audience=audienceFor(state.identity);
-  $('#audience-bar').hidden=['perfil','bienvenida'].includes(route);
+  $('#audience-bar').hidden=route==='perfil'||(route==='home'&&!state.identity);
   $('#audience-bar').innerHTML=W(`<span>${audience?`Tu perfil: <strong>${audience.label}</strong>`:'Estás explorando sin un perfil'}</span><button class="text-button" data-action="change-audience">${audience?'Cambiar perfil':'Elegir perfil'}</button>`);
-  const navSection=(route.startsWith('oportunida')||route==='explorar')?'oportunidades':['propiedad-intelectual','pi','pi-respuesta','publicar','proteger','coautoria'].includes(route)?'propiedad-intelectual':route==='empresa'?'empresa':route==='conceptos'?'conceptos':route==='home'?'home':'';
+  const navSection=(route.startsWith('oportunida')||route==='explorar')?'oportunidades':['propiedad-intelectual','pi','pi-respuesta','publicar','proteger','coautoria'].includes(route)?'propiedad-intelectual':route==='empresa'?'empresa':route==='conceptos'?'conceptos':route==='home'?'home':route==='orientacion'?'orientacion':'';
   document.querySelectorAll('.site-nav a').forEach(a=>{if(a.hash==='#'+navSection)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   document.title=(`${$('#main h1')?.innerText.replace(/\s+/g,' ').trim()||'Orientación'} · Guía para la investigación`);
   if(route==='explorar'){$('#scope-filter').value=state.catalog.scope;filterCatalog();}
@@ -240,7 +243,7 @@ document.addEventListener('click',e=>{
     case 'reset':state=initialState();pendingIdentity=null;save();go('home');toast('Listo. Puedes comenzar un nuevo recorrido.');break;
     case 'audience':setAudience(b.dataset.value);break;
     case 'skip-audience':setAudience('visitor');break;
-    case 'change-audience':audienceReturn=currentRoute();pendingIdentity=audienceFor(state.identity)?.id||null;go('perfil');break;
+    case 'change-audience':audienceReturn=currentRoute()==='home'?'orientacion':currentRoute();pendingIdentity=audienceFor(state.identity)?.id||null;go('perfil');break;
     case 'pi-context':if(PI_CONTEXTS.some(o=>o[0]===b.dataset.value)){if(state.pi.context!==b.dataset.value)state.pi={context:b.dataset.value};save();go('pi-respuesta');}break;
     case 'copy-pi':copyText(piSummary());break;
     case 'clear-search':state.catalog={query:'',scope:'all',audience:'all'};render();$('#search').focus();break;
