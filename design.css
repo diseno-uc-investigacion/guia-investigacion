@@ -526,3 +526,13 @@ a.amb:focus-visible{outline-color:var(--ink);outline-offset:-5px}
 .usage{max-width:44em}
 .usage .checklist{margin-top:10px}
 .usage .checklist li::before{background:var(--blue)}
+/* Bienvenida */
+.welcome-head .display{max-width:14em}
+.welcome-head .lead{max-width:30em}
+.welcome-h2{font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.03em}
+.welcome-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.welcome-topic{border-top:6px solid var(--c);padding-top:18px}
+.welcome-topic h3{font-size:clamp(1.15rem,1.6vw,1.35rem);letter-spacing:-.02em;font-weight:500}
+.welcome-topic p{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.5;max-width:22em}
+.welcome-how .actions{flex-wrap:wrap}
+@media (max-width:760px){.welcome-topics{grid-template-columns:1fr}}
